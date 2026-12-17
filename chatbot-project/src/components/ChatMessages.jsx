@@ -13,7 +13,7 @@ function ChatMessages({ chatMessages }) {
   }, [chatMessages]);
 
   return (
-    <div 
+    <div
       className="chat-messages-container"
       ref={chatMessagesRef}
     >
