@@ -4,6 +4,7 @@ import axios from "axios";
 
 export function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
+
   const addToCart = async () => {
     await axios.post("/api/cart-items", {
       productId: product.id,
@@ -11,10 +12,12 @@ export function Product({ product, loadCart }) {
     });
     await loadCart();
   };
+
   const selectQuantity = (event) => {
     const quantitySelected = Number(event.target.value);
     setQuantity(quantitySelected);
   };
+  
   return (
     <div className="product-container">
       <div className="product-image-container">
